@@ -3,10 +3,10 @@
 <nav><span class="logo">SWEAT</span><button data-p="typing" class="on">Typing</button><button data-p="shop">Shop</button><button data-p="teams">Teams</button><button data-p="board">Leaderboard</button><span class="sp"></span><span class="me"><span id="myname"></span><span class="coin" id="coins"></span><button class="btn lg" id="authBtn">Log in</button></span></nav>
 
 <section class="pg on" id="typing">
-<div class="card lb"><div class="lbh"><span>RANK</span><div class="tg" id="tg1"><button data-m="season" class="on">Season</button><button data-m="life">Lifetime</button></div><span class="sp"></span><span id="season">Season 4 · ends in 19d</span></div><div id="gs1"></div><div class="rows" id="mini" style="height:264px"></div></div>
-<div class="stats" id="live"><span id="lw">0</span><span id="lt">30</span></div>
-<div class="words" id="words" tabindex="0"></div>
-<div class="hint"><kbd>tab</kbd> restart · just start typing</div><div class="sess">session races <b id="sr">0</b></div>
+<div class="card lb"><div class="lbh"><span>RANK</span><div class="tg" id="tg1"><button data-m="season" class="on">Season</button><button data-m="life">Lifetime</button></div><span class="sp"></span><span id="season">Season 4 · ends in 19d</span></div><div id="gs1"></div><div class="rows" id="mini" style="height:156px"></div></div>
+<div class="stats" id="live"><div class="stat"><b id="lw">0</b><span>WPM</span></div><div class="stat acc"><b id="la">100%</b><span>ACCURACY</span></div></div>
+<div class="tbox"><div class="words" id="words" tabindex="0"></div><div class="gate" id="gate"><button class="begin" id="beginBtn">BEGIN<small>or press Enter</small></button><div class="lights"><i></i><i></i><i></i></div><div class="glabel" id="glabel"></div></div></div>
+<div class="under"><div class="hint"><kbd>tab</kbd> restart</div><button class="optbtn" id="optBtn">⚙ options</button></div><div class="sess">session races <b id="sr">0</b></div>
 </section>
 
 <section class="pg" id="shop">
@@ -23,5 +23,9 @@
 <div class="err" id="lge"></div><button class="btn sub" id="lgsub">Log in</button><p class="hint" style="margin:6px 0 0;text-align:center">Demo only: no real account is created yet.</p></div></section>
 </div>
 <div class="ov" id="ov"><div class="card res" id="res"></div></div>
+<div class="ov2" id="opt"><div class="card oc"><h2>OPTIONS</h2>
+<div class="orow"><div><b>Text mode</b><div class="hint">Lines shows a block of text. Scroll shows one big line that moves past a fixed caret.</div></div><div class="tg" data-o="mode"><button data-ov="lines">Lines</button><button data-ov="scroll">Scroll</button></div></div>
+<div class="orow"><div><b>Smoothing</b><div class="hint">How smoothly the caret and text move.</div></div><div class="tg" data-o="smooth"><button data-ov="smooth">Smooth</button><button data-ov="medium">Medium</button><button data-ov="off">Off</button></div></div>
+<button class="btn" id="optClose">Done</button></div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="app.js"></script></body></html>
