@@ -1,3 +1,4 @@
+const sb = window.supabase.createClient("https://xwttioyhiuiewalkelpe.supabase.co", "sb_publishable_aZFwn5loYNyE5CBhmVs5vg_tRwaOeQs");
 const R={common:["#8a8aa0","Common"],rare:["#4db8ff","Rare"],epic:["#b36bff","Epic"],legendary:["#ffc83d","Legendary"],mythic:["#ff3da6","Mythic · ultra rare"]};
 const ITEMS=[
 {id:1,n:"Lime",t:"c",c:"c-lime",r:"common",p:400},{id:2,n:"Sky",t:"c",c:"c-sky",r:"common",p:400},{id:3,n:"Ember",t:"c",c:"c-ember",r:"rare",p:1500},{id:4,n:"Violet",t:"c",c:"c-vio",r:"rare",p:1800},
@@ -121,8 +122,6 @@ function closeRes(){RUN++;$("#ov").classList.remove("on","dim");$(".lb").style.v
 document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g){closeRes();newTest();go(g.dataset.go)}});
 let lm="in";$$("[data-lm]").forEach(b=>b.onclick=()=>{lm=b.dataset.lm;$$("[data-lm]").forEach(x=>x.classList.toggle("on",x===b));$("#lgun").style.display=lm==="up"?"block":"none";$("#lgt").textContent=lm==="up"?"Create your account":"Welcome back";$("#lgsub").textContent=lm==="up"?"Sign up":"Log in";$("#lge").textContent=""});
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&$("#login").classList.contains("on"))$("#lgsub").click()});
-head();renderMini();newTest();go((location.hash||"#typing").slice(1).replace(/[^a-z]/g,"")||"typing");
-
 $("#lgsub").onclick = async () => {
   const em=$("#em").value.trim(), pw=$("#pw").value, un=$("#un").value.trim(), E=$("#lge");
   if(!/^\S+@\S+\.\S+$/.test(em)) return E.textContent="Enter a valid email.";
@@ -137,27 +136,6 @@ $("#lgsub").onclick = async () => {
 };
 $$("[data-oa]").forEach(b=>b.onclick=()=>sb.auth.signInWithOAuth({provider:b.dataset.oa,options:{redirectTo:location.href.split("#")[0]}}));
 $("#authBtn").onclick=()=>S.user ? sb.auth.signOut() : go("login");
-
-sb.auth.onAuthStateChange(async (_e, session) => {
-  if(!session){ S.user=null; }
-  else {
-    const {data}=await sb.from("profiles").select("username,coins").eq("id",session.user.id).single();
-    S.user={id:session.user.id,name:data?.username||"player"}; S.coins=data?.coins??0;
-  }
-  head(); renderMini(); renderFull();
-  if(session && $("#login").classList.contains("on")) go("typing");
-});
-
-
-const sb = window.supabase.createClient("https://xwttioyhiuiewalkelpe.supabase.co", "sb_publishable_aZFwn5loYNyE5CBhmVs5vg_tRwaOeQs");
-
-// sign up / log in / log out
-await supabase.auth.signUp({ email, password, options: { data: { username } } });
-await supabase.auth.signInWithPassword({ email, password });
-await supabase.auth.signInWithOAuth({ provider: 'discord' });
-await supabase.auth.signOut();
-
-// "who is logged in" — fires on page load, login and logout
 sb.auth.onAuthStateChange((_e, session) => {
   setTimeout(async () => {
     if (!session) { S.user = null; }
@@ -170,8 +148,4 @@ sb.auth.onAuthStateChange((_e, session) => {
     if (session && $("#login").classList.contains("on")) go("typing");
   }, 0);
 });
-
-// leaderboard
-const { data } = S.user
-  ? await supabase.rpc('leaderboard_around_me', { mode: S.mode })
-  : await supabase.rpc('leaderboard_top', { mode: S.mode, n: 5 });
+head();renderMini();newTest();go((location.hash||"#typing").slice(1).replace(/[^a-z]/g,"")||"typing");
