@@ -149,7 +149,7 @@ sb.auth.onAuthStateChange(async (_e, session) => {
 });
 
 
-const supabase = createClient(https://xwttioyhiuiewalkelpe.supabase.co, sb_publishable_aZFwn5loYNyE5CBhmVs5vg_tRwaOeQs);
+const sb = window.supabase.createClient("https://xwttioyhiuiewalkelpe.supabase.co", "sb_publishable_aZFwn5loYNyE5CBhmVs5vg_tRwaOeQs");
 
 // sign up / log in / log out
 await supabase.auth.signUp({ email, password, options: { data: { username } } });
@@ -158,10 +158,17 @@ await supabase.auth.signInWithOAuth({ provider: 'discord' });
 await supabase.auth.signOut();
 
 // "who is logged in" — fires on page load, login and logout
-supabase.auth.onAuthStateChange(async (_event, session) => {
-  S.user = session ? { id: session.user.id } : null;
-  if (S.user) { /* select * from profiles where id = S.user.id -> name, coins, cosmetics */ }
-  head(); renderMini(); renderFull();
+sb.auth.onAuthStateChange((_e, session) => {
+  setTimeout(async () => {
+    if (!session) { S.user = null; }
+    else {
+      const { data } = await sb.from("profiles").select("username,coins").eq("id", session.user.id).maybeSingle();
+      S.user = { id: session.user.id, name: data?.username || "player" };
+      S.coins = data?.coins ?? 0;
+    }
+    head(); renderMini(); renderFull();
+    if (session && $("#login").classList.contains("on")) go("typing");
+  }, 0);
 });
 
 // leaderboard
