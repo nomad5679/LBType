@@ -119,11 +119,31 @@ $("#teams").onclick=e=>{const d=e.target.dataset;if(!S.user&&(d.join||d.create||
  head();drawTeams();renderMini()};
 function closeRes(){RUN++;$("#ov").classList.remove("on","dim");$(".lb").style.visibility=""}
 document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g){closeRes();newTest();go(g.dataset.go)}});
-const signIn=n=>{S.user={name:n};$("#pw").value="";newTest();head();renderMini();renderFull();go("typing")};
-$("#authBtn").onclick=()=>{if(S.user){S.user=null;head();renderMini();renderFull();drawTeams()}else go("login")};
 let lm="in";$$("[data-lm]").forEach(b=>b.onclick=()=>{lm=b.dataset.lm;$$("[data-lm]").forEach(x=>x.classList.toggle("on",x===b));$("#lgun").style.display=lm==="up"?"block":"none";$("#lgt").textContent=lm==="up"?"Create your account":"Welcome back";$("#lgsub").textContent=lm==="up"?"Sign up":"Log in";$("#lge").textContent=""});
-$$("[data-oa]").forEach(b=>b.onclick=()=>signIn(b.dataset.oa+"_user"));
-$("#lgsub").onclick=()=>{const em=$("#em").value.trim(),pw=$("#pw").value,un=$("#un").value.trim(),E=$("#lge");
+$("#lgsub").onclick = async () => {
+  const em=$("#em").value.trim(), pw=$("#pw").value, un=$("#un").value.trim(), E=$("#lge");
+  if(!/^\S+@\S+\.\S+$/.test(em)) return E.textContent="Enter a valid email.";
+  if(pw.length<6) return E.textContent="Password must be at least 6 characters.";
+  if(lm==="up" && !/^[a-zA-Z0-9_]{3,16}$/.test(un)) return E.textContent="Username: 3-16 letters, numbers or underscore.";
+  E.textContent="Working...";
+  const res = lm==="up"
+    ? await sb.auth.signUp({email:em,password:pw,options:{data:{username:un}}})
+    : await sb.auth.signInWithPassword({email:em,password:pw});
+  if(res.error) return E.textContent=res.error.message;
+  E.textContent = (lm==="up" && !res.data.session) ? "Check your email to confirm, then log in." : "";
+};
+$$("[data-oa]").forEach(b=>b.onclick=()=>sb.auth.signInWithOAuth({provider:b.dataset.oa,options:{redirectTo:location.href.split("#")[0]}}));
+$("#authBtn").onclick=()=>S.user ? sb.auth.signOut() : go("login");
+
+sb.auth.onAuthStateChange(async (_e, session) => {
+  if(!session){ S.user=null; }
+  else {
+    const {data}=await sb.from("profiles").select("username,coins").eq("id",session.user.id).single();
+    S.user={id:session.user.id,name:data?.username||"player"}; S.coins=data?.coins??0;
+  }
+  head(); renderMini(); renderFull();
+  if(session && $("#login").classList.contains("on")) go("typing");
+});
  if(!/^\S+@\S+\.\S+$/.test(em))return E.textContent="Enter a valid email.";
  if(pw.length<6)return E.textContent="Password must be at least 6 characters.";
  if(lm==="up"&&!/^[a-zA-Z0-9_]{3,16}$/.test(un))return E.textContent="Username: 3-16 letters, numbers or underscore.";
