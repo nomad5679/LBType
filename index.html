@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>SWEAT — typing, ranked</title>
+<link rel="stylesheet" href="style.css"></head><body><div class="w">
+<nav><span class="logo">SWEAT</span><button data-p="typing" class="on">Typing</button><button data-p="shop">Shop</button><button data-p="teams">Teams</button><button data-p="board">Leaderboard</button><span class="sp"></span><span class="me"><span id="myname"></span><span class="coin" id="coins"></span><button class="btn lg" id="authBtn">Log in</button></span></nav>
+
+<section class="pg on" id="typing">
+<div class="card lb"><div class="lbh"><span>RANK</span><div class="tg" id="tg1"><button data-m="season" class="on">Season</button><button data-m="life">Lifetime</button></div><span class="sp"></span><span id="season">Season 4 · ends in 19d</span></div><div id="gs1"></div><div class="rows" id="mini" style="height:264px"></div></div>
+<div class="stats" id="live"><span id="lw">0</span><span id="lt">30</span></div>
+<div class="words" id="words" tabindex="0"></div>
+<div class="hint"><kbd>tab</kbd> restart · just start typing</div><div class="sess">session races <b id="sr">0</b></div>
+</section>
+
+<section class="pg" id="shop">
+<div class="tabs"><button class="btn" data-s="daily">Daily shop</button><button class="btn g" data-s="market">Market</button><button class="btn g" data-s="inv">Inventory</button><button class="btn g" data-s="cash">Get cash</button><span class="sp"></span><span class="hint" id="rot"></span></div>
+<div id="shopbody"></div></section>
+
+<section class="pg" id="teams"></section>
+
+<section class="pg" id="board"><div class="tabs"><div class="tg" id="tg2"><button data-m="season" class="on">Season</button><button data-m="life">Lifetime</button></div><div class="tg" id="tg3"><button data-v="p" class="on">Players</button><button data-v="t">Teams</button></div></div><div class="card ovl" id="full"></div></section>
+<section class="pg" id="login"><div class="card lgc"><div class="tg" style="align-self:center"><button data-lm="in" class="on">Log in</button><button data-lm="up">Sign up</button></div><h1 id="lgt">Welcome back</h1>
+<div class="oa"><button class="btn g" data-oa="discord">Continue with Discord</button><button class="btn g" data-oa="google">Continue with Google</button></div><div class="or">or</div>
+<div id="lgun" style="display:none"><label>Username</label><input id="un" maxlength="16" placeholder="sweatlord" autocomplete="username"></div>
+<label>Email</label><input id="em" type="email" placeholder="you@email.com" autocomplete="email"><label>Password</label><input id="pw" type="password" placeholder="at least 6 characters" autocomplete="current-password">
+<div class="err" id="lge"></div><button class="btn sub" id="lgsub">Log in</button><p class="hint" style="margin:6px 0 0;text-align:center">Demo only: no real account is created yet.</p></div></section>
+</div>
+<div class="ov" id="ov"><div class="card res" id="res"></div></div>
+<script src="app.js"></script></body></html>
