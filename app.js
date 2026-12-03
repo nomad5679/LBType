@@ -130,3 +130,23 @@ $("#lgsub").onclick=()=>{const em=$("#em").value.trim(),pw=$("#pw").value,un=$("
  E.textContent="";signIn(lm==="up"?un:em.split("@")[0].slice(0,16))};
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&$("#login").classList.contains("on"))$("#lgsub").click()});
 head();renderMini();newTest();go((location.hash||"#typing").slice(1).replace(/[^a-z]/g,"")||"typing");
+
+const supabase = createClient(https://xwttioyhiuiewalkelpe.supabase.co, sb_publishable_aZFwn5loYNyE5CBhmVs5vg_tRwaOeQs);
+
+// sign up / log in / log out
+await supabase.auth.signUp({ email, password, options: { data: { username } } });
+await supabase.auth.signInWithPassword({ email, password });
+await supabase.auth.signInWithOAuth({ provider: 'discord' });
+await supabase.auth.signOut();
+
+// "who is logged in" — fires on page load, login and logout
+supabase.auth.onAuthStateChange(async (_event, session) => {
+  S.user = session ? { id: session.user.id } : null;
+  if (S.user) { /* select * from profiles where id = S.user.id -> name, coins, cosmetics */ }
+  head(); renderMini(); renderFull();
+});
+
+// leaderboard
+const { data } = S.user
+  ? await supabase.rpc('leaderboard_around_me', { mode: S.mode })
+  : await supabase.rpc('leaderboard_top', { mode: S.mode, n: 5 });
