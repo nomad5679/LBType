@@ -3,7 +3,7 @@ const R={common:["#8a8aa0","Common"],rare:["#4db8ff","Rare"],epic:["#b36bff","Ep
 const ITEMS=[
 {id:1,n:"Lime",t:"c",c:"c-lime",r:"common",p:400},{id:2,n:"Sky",t:"c",c:"c-sky",r:"common",p:400},{id:3,n:"Ember",t:"c",c:"c-ember",r:"rare",p:1500},{id:4,n:"Violet",t:"c",c:"c-vio",r:"rare",p:1800},
 {id:5,n:"Neon Frame",t:"f",c:"f-neon",r:"rare",p:2500},{id:6,n:"Pixel Frame",t:"f",c:"f-pix",r:"epic",p:6000},{id:7,n:"Gold Frame",t:"f",c:"f-gold",r:"legendary",p:20000},
-{id:8,n:"Grid Banner",t:"b",c:"b-grid",r:"rare",p:2200},{id:9,n:"Aurora Banner",t:"b",c:"b-aur",r:"epic",p:7500},{id:10,n:"Gold Leaf",t:"c",c:"c-gold",r:"legendary",p:18000},
+{id:8,n:"Grid Banner",t:"b",c:"b-grid",r:"rare",p:2200},{id:9,n:"Aurora Banner",t:"b",c:"b-aur",r:"epic",p:7500},{id:10,n:"Gold Leaf",t:"c",c:"c-gold",r:"legendary",p:18000}, {id:11,n:"Johnson Banner",t:"f",c:"c-gold", "f-gold",r:"mythic",p:100000}
 {id:11,n:"Prismatic",t:"c",c:"c-rain",r:"mythic",p:90000,lim:25},{id:12,n:"Void Frame",t:"f",c:"f-void",r:"mythic",p:120000,lim:10},{id:13,n:"Supernova Banner",t:"b",c:"b-nova",r:"mythic",p:100000,lim:15}];
 const VAULT=[{id:20,n:"S3 Champion Frame",t:"f",c:"f-void",r:"mythic",how:"Season 3 #1 only"},{id:21,n:"Top 10 Prismatic",t:"c",c:"c-rain",r:"legendary",how:"Season reward, top 10"},{id:22,n:"Team Blitz Banner",t:"b",c:"b-nova",r:"epic",how:"Team event winners"}];
 const NAMES=["kairo","vexx","slipstream","nyx","dvorak","qwertz","blitz","hexa","motion","ash","pixel","ronin"];
