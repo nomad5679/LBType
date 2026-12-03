@@ -131,7 +131,6 @@ $("#lgsub").onclick=()=>{const em=$("#em").value.trim(),pw=$("#pw").value,un=$("
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&$("#login").classList.contains("on"))$("#lgsub").click()});
 head();renderMini();newTest();go((location.hash||"#typing").slice(1).replace(/[^a-z]/g,"")||"typing");
 
-
 const supabase = createClient(https://xwttioyhiuiewalkelpe.supabase.co, sb_publishable_aZFwn5loYNyE5CBhmVs5vg_tRwaOeQs);
 
 // sign up / log in / log out
